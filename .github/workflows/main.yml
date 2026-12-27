@@ -201,6 +201,9 @@ jobs:
           COMMIT_MODE="${{ inputs.commit_mode || 'verified' }}"
           echo "commit_mode=${COMMIT_MODE}"
 
+          # Fork fix: SCHED_SUSFS was referenced below but never defined (unbound under set -u).
+          SCHED_SUSFS="${{ inputs.use_susfs }}"
+
           retry() {
             local n=0
             until [ "$n" -ge 5 ]; do
