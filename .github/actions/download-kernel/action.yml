@@ -59,6 +59,10 @@ runs:
           TAG_PIN=""
           if [[ "$FORMATTED_BRANCH" != *-lts ]]; then
             LATEST_TAG=$(latest_branch_tag || true)
+            # Fork change: pin specific tags (device stock build) instead of the newest _rNN.
+            case "$FORMATTED_BRANCH" in
+              android16-6.12-2026-03) LATEST_TAG="android16-6.12-2026-03_r32" ;;  # 86dc53cfe87f
+            esac
             if [ -n "$LATEST_TAG" ]; then
               echo "[*] Pinning common to latest tag refs/tags/${LATEST_TAG} for ${FORMATTED_BRANCH}"
               # repo resolves revision as a branch name unless given a full
